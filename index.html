@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify - Web Player: Music for everyone</title>
+    <meta
+      name="description"
+      content="Spotify Web Player clone - Listen to music, create playlists, and discover new tracks."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231db954'/%3E%3Cpath d='M46.8 28.8c-8.2-4.9-21.7-5.3-29.5-2.9-1.3.4-2.6-.4-3-1.6-.4-1.3.4-2.6 1.6-3 9-2.8 23.9-2.2 33.3 3.4 1.2.7 1.6 2.2.9 3.3-.7 1.1-2.2 1.5-3.3.8zm-.4 7.5c-.6.9-1.8 1.2-2.8.6-6.8-4.2-17.2-5.4-25.3-3-1.1.3-2.2-.3-2.5-1.3-.3-1.1.3-2.2 1.3-2.5 9.2-2.8 20.7-1.4 28.6 3.4 1 .6 1.3 1.9.7 2.8zm-3.2 7.2c-.5.8-1.5 1-2.3.5-6-3.6-13.4-4.4-22.2-2.4-.9.2-1.7-.3-2-.1.2-.9.3-1.8 1.2-2 9.6-2.2 17.8-1.2 24.4 2.8.8.5 1 1.5.5 2.3z' fill='%23000'/%3E%3C/svg%3E"
+    />
+    <link rel="apple-touch-icon" href="./assets/logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="mobile-topbar" id="mobile-topbar">
+      <img src="./assets/logo.png" alt="Spotify" class="mobile-logo" />
+      <span class="mobile-brand">Spotify</span>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-close-row">
+          <button class="sidebar-close-btn" id="sidebar-close-btn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="nav">
+          <div class="nav-option nav-active" data-section="home">
+            <i class="fa-solid fa-house"></i>
+            <a href="#">Home</a>
+          </div>
+          <div class="nav-option" data-section="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <a href="#">Search</a>
+          </div>
+        </div>
+        <div class="library">
+          <div class="library-header">
+            <div class="lib-opt nav-option">
+              <img src="./assets/library_icon.png" alt="Library" />
+              <a href="#">Your Library</a>
+            </div>
+            <button
+              class="icon-btn"
+              id="create-playlist-sidebar-btn"
+              title="Create playlist"
+            >
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+          <div class="library-content">
+            <div id="library-empty">
+              <div class="lib-card">
+                <p class="lib-card-title">Create your first playlist</p>
+                <p class="lib-card-sub">It is easy, we will help you</p>
+                <button class="btn-primary" id="create-playlist-btn">
+                  Create playlist
+                </button>
+              </div>
+              <div class="lib-card">
+                <p class="lib-card-title">Let's find some podcasts to follow</p>
+                <p class="lib-card-sub">
+                  We will keep you updated on new episodes
+                </p>
+                <button class="btn-primary" id="browse-podcasts-btn">
+                  Browse Podcasts
+                </button>
+              </div>
+            </div>
+            <div id="library-playlists"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div class="top-nav">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="What do you want to listen to?"
+              autocomplete="off"
+            />
+            <div class="search-results" id="search-results"></div>
+          </div>
+          <div class="top-nav-right">
+            <button class="btn-outline hide-mobile" id="explore-premium-btn">
+              Explore Premium
+            </button>
+            <button class="user-avatar" id="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </button>
+          </div>
+        </div>
+
+        <section class="content-section active" id="section-home">
+          <h1 class="greeting" id="greeting">Good evening</h1>
+
+          <h2 class="section-title">Recently Played</h2>
+          <div class="card-grid">
+            <div class="card" data-song-index="1">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card1img.jpeg"
+                  alt="Top 50 Global"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Top 50 - Global</p>
+              <p class="card-sub">
+                Your daily updates of the most played tracks
+              </p>
+            </div>
+          </div>
+
+          <h2 class="section-title">Trending now near you</h2>
+          <div class="card-grid">
+            <div class="card" data-song-index="0">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card2img.jpeg"
+                  alt="Mahiye Jinna Sohna"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Mahiye Jinna Sohna</p>
+              <p class="card-sub">Darshan Raval - Latest hit single</p>
+            </div>
+            <div class="card" data-song-index="2">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card3img.jpeg"
+                  alt="Trending Hits"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Trending Hits</p>
+              <p class="card-sub">The hottest tracks right now</p>
+            </div>
+            <div class="card" data-song-index="3">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card4img.jpeg"
+                  alt="Chill Vibes"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Chill Vibes</p>
+              <p class="card-sub">Lo-fi beats to relax and study</p>
+            </div>
+            <div class="card" data-song-index="3">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card4img.jpeg"
+                  alt="Chill Vibes"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Chill Vibes</p>
+              <p class="card-sub">Lo-fi beats to relax and study</p>
+            </div>
+            <div class="card" data-song-index="3">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card4img.jpeg"
+                  alt="Chill Vibes"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Chill Vibes</p>
+              <p class="card-sub">Lo-fi beats to relax and study</p>
+            </div>
+          </div>
+
+          <h2 class="section-title">Featured Charts</h2>
+          <div class="card-grid">
+            <div class="card" data-song-index="4">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card5img.jpeg"
+                  alt="Top Songs Global"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Top Songs - Global</p>
+              <p class="card-sub">
+                Your daily updates of the most played tracks
+              </p>
+            </div>
+            <div class="card" data-song-index="5">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card6img.jpeg"
+                  alt="Top Songs India"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Top Songs - India</p>
+              <p class="card-sub">
+                Your daily updates of the most played tracks
+              </p>
+            </div>
+            <div class="card" data-song-index="1">
+              <div class="card-img-wrap">
+                <img
+                  src="./assets/card1img.jpeg"
+                  alt="Top 50 Global"
+                  loading="lazy"
+                />
+                <button class="card-play-btn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+              <p class="card-title">Top 50 - Global</p>
+              <p class="card-sub">
+                Your daily updates of the most played tracks
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" id="section-playlist">
+          <div class="playlist-header">
+            <div class="playlist-cover"><i class="fa-solid fa-music"></i></div>
+            <div class="playlist-info">
+              <span class="playlist-label">PLAYLIST</span>
+              <h1 class="playlist-name" id="playlist-name">My Playlist</h1>
+              <p class="playlist-meta" id="playlist-meta">0 songs</p>
+            </div>
+          </div>
+          <div class="playlist-actions">
+            <button class="play-playlist-btn" id="play-playlist-btn">
+              <i class="fa-solid fa-play"></i>
+            </button>
+            <button
+              class="icon-btn-lg"
+              id="add-to-playlist-btn"
+              title="Add songs"
+            >
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <button class="icon-btn-lg" id="delete-playlist-btn" title="Delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+          <div id="playlist-tracks"></div>
+        </section>
+
+        <section class="content-section" id="section-podcasts">
+          <h1 class="section-hero-title">Podcasts</h1>
+          <p class="section-hero-sub">Browse popular podcast categories</p>
+          <div class="podcast-grid">
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #e8115b, #8b0032)"
+            >
+              <span>Music</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #1db954, #0a5c2a)"
+            >
+              <span>Comedy</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #509bf5, #1a3a6e)"
+            >
+              <span>News</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #e91429, #6e0a14)"
+            >
+              <span>Sports</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #f59b23, #6e4a0a)"
+            >
+              <span>Education</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #8c67ab, #3d2a50)"
+            >
+              <span>True Crime</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #1e3264, #0a1832)"
+            >
+              <span>Technology</span>
+            </div>
+            <div
+              class="podcast-card"
+              style="background: linear-gradient(135deg, #e13300, #6e1900)"
+            >
+              <span>Health</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="music-player" id="music-player">
+      <div class="player-left">
+        <div class="now-playing-img">
+          <img
+            src="./assets/card2img.jpeg"
+            alt="Now playing"
+            id="player-album-img"
+          />
+        </div>
+        <div class="now-playing-info">
+          <div class="now-playing-title" id="player-song-title">
+            Mahiye Jinna Sohna
+          </div>
+          <div class="now-playing-artist" id="player-artist">Darshan Raval</div>
+        </div>
+        <button class="heart-btn" id="heart-btn" title="Like">
+          <i class="fa-regular fa-heart" id="heart-icon"></i>
+        </button>
+      </div>
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="ctrl-btn" id="shuffle-btn">
+            <i class="fa-solid fa-shuffle"></i>
+          </button>
+          <button class="ctrl-btn" id="prev-btn">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button class="ctrl-btn play-pause-btn" id="play-btn">
+            <i class="fa-solid fa-play" id="play-icon"></i>
+          </button>
+          <button class="ctrl-btn" id="next-btn">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+          <button class="ctrl-btn" id="repeat-btn">
+            <i class="fa-solid fa-repeat"></i>
+          </button>
+        </div>
+        <div class="progress-row">
+          <span class="time-label" id="current-time">0:00</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            class="progress-bar"
+            id="progress-bar"
+          />
+          <span class="time-label" id="total-time">3:33</span>
+        </div>
+      </div>
+      <div class="player-right">
+        <button class="ctrl-btn" id="volume-btn">
+          <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+        </button>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="70"
+          class="volume-bar"
+          id="volume-bar"
+        />
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav">
+      <button class="mob-nav-item active" data-section="home">
+        <i class="fa-solid fa-house"></i><span>Home</span>
+      </button>
+      <button class="mob-nav-item" data-section="search">
+        <i class="fa-solid fa-magnifying-glass"></i><span>Search</span>
+      </button>
+      <button class="mob-nav-item" data-section="library">
+        <i class="fa-solid fa-lines-staggered"></i><span>Library</span>
+      </button>
+    </nav>
+
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <h2>Create Playlist</h2>
+        <input
+          type="text"
+          id="playlist-name-input"
+          placeholder="Playlist name"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <div class="modal-actions">
+          <button class="btn-ghost" id="modal-cancel-btn">Cancel</button>
+          <button class="btn-primary" id="modal-create-btn">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="add-song-modal-overlay">
+      <div class="modal">
+        <h2>Add Songs</h2>
+        <div id="add-song-list"></div>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="add-song-done-btn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
